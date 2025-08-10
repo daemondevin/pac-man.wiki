@@ -6,3 +6,4 @@ The configuration is setup with an _AppID_ of _AppNamePortable_, so it uses _App
 ## custom.nsh
 While the PortableApps.com's Application Template is a nice starter kit which shows the file structure for a novice, it lacks the support for `custom.nsh`. So, I went ahead and created a `custom.nsh` file for reference. It has support for dotNET checking, Registering DLLs, Services, & Scheduled Tasks. It's also commented so it can be read a little easier for beginners. Additionally, this `custom.nsh` may be used with the official PA.c Launcher.
 
+[custom.nsh](https://github.com/daemondevin/pac-man/blob/master/Other/Source/custom.nsh)
