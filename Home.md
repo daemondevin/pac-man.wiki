@@ -12,7 +12,7 @@ If you haven't already, download the required applications and files you will ne
 I use a modified variant of PAL which I'm currently developing. You can visit the GitHub project page <a class="reference internal" href="https://github.com/demondevin/pac-man" target="_blank">here</a>. It has the makings for better PAF development as the official version hasn't had any updates in several years.
 
 > [!NOTE]
-> **Download Esstials:**
+> **Download Essentials:**
 > - <a href="https://portableapps.com/apps/development/portableapps.com_installer" target="_blank">PA.c Installer</a>
 > - <a href="https://portableapps.com/apps/development/portableapps.com_launcher" target="_blank">PA.c Launcher</a>
 > - <a href="https://portableapps.com/apps/development/nsis_portable" target="_blank">NSIS Portable</a>
