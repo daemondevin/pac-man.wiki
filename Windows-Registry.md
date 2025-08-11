@@ -66,5 +66,5 @@ So if a 32-bit installer tries to install a 64-bit application, the files and re
     MessageBox MB_OK "$$0 is set to:$\r$\n$0"
     SetRegView lastused # Sets back to the default view (32-bit in this case)
 
-> [!WARNING]
+> [!NOTE]
 > This page is unfinished and is still being written. More to come soon.
