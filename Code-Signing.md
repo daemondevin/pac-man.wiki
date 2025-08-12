@@ -53,7 +53,7 @@ pvk2pfx -pvk demon.devin.pvk -spc demon.devin.cer -pfx demon.devin.pfx
 
 If you want to protect the PFX file, add the `-po` switch, otherwise PVK2PFX creates a PFX file with no passphrase.
 
-### Code Signing
+## Code Signing
 
 ```
 signtool sign /v /f demon.devin.pfx ^
@@ -76,7 +76,7 @@ Some possible timestamping URLs for `signtool /t` are:
 *   http://timestamp.comodoca.com/authenticode
 *   http://tsa.starfieldtech.com
 
-### `!finalize`
+## `!finalize`
 
 With the PA.c Launcher that I'm currently developing I have added the ability to automatically sign your PAFs during compiling. You can visit the GitHub project page [here](https://github.com/demondevin/portableapps.comlauncher#appinfoini) which will take you to the `AppInfo.ini` section of the read me file for more information.
 
@@ -110,7 +110,7 @@ Now I'll show you how to sign your PAFs automatically as they are compiled. That
 ${Finalize::Sign} `${SIGNTOOL}` `${CERT}` `${STAMP}` `${PACKAGE}\${APPNAME}.exe`
 ```
 
-### Download
+## Download
 
 For those who are not .NET developers, you will need a copy of the Windows SDK and .NET framework. A current link is available here: [SDK & .NET](http://msdn.microsoft.com/en-us/windowsserver/bb980924.aspx "SDK & .NET") (which installs `makecert` in `C:\Program Files\Microsoft SDKs\Windows\v7.1`). Your environment may vary.  
   
