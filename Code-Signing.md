@@ -112,6 +112,6 @@ ${Finalize::Sign} `${SIGNTOOL}` `${CERT}` `${STAMP}` `${PACKAGE}\${APPNAME}.exe`
 
 ### Download
 
-For those who are not .NET developers, you will need a copy of the Windows SDK and .NET framework. A current link is available here: [SDK & .NET](http://msdn.microsoft.com/en-us/windowsserver/bb980924.aspx "SDK & .NET") (which installs makecert in `C:\\Program Files\\Microsoft SDKs\\Windows\\v7.1`). Your environment may vary.  
+For those who are not .NET developers, you will need a copy of the Windows SDK and .NET framework. A current link is available here: [SDK & .NET](http://msdn.microsoft.com/en-us/windowsserver/bb980924.aspx "SDK & .NET") (which installs `makecert` in `C:\Program Files\Microsoft SDKs\Windows\v7.1`). Your environment may vary.  
   
 MakeCert is available from the Visual Studio Command Prompt. Visual Studio 2015 does have it, and it can be launched from the Start Menu in Windows 7 under "Developer Command Prompt for VS 2015" or "VS2015 x64 Native Tools Command Prompt" (probably all of them in the same folder).
