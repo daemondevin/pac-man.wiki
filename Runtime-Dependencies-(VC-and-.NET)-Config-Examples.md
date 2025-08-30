@@ -2,6 +2,30 @@
 
 The `RuntimeDependencies` segment ensures your portable applications have all necessary runtime dependencies while providing flexible installation and user experience options. Below are several examples you can use as reference. Be sure to write the INI configurations in the `Launcher.ini` file.
 
+ ## USAGE
+
+Add sections `[VCRuntime1]`, `[NETRuntime1]` etc. to _Launcher.ini_
+
+**VCRuntime Keys:**
+
+	Version		 -	VC++ version (2005, 2008, 2010, 2012, 2013, 2015, 2017, 2019, 2022)
+	Architecture -	x86, x64, or both
+	Mode		 -	detect, install, or bundle
+	Action		 -	skip, warn, install, or bundle
+	Source		 -	Path to redistributable installer (for bundle mode)
+	MinVersion	 -	Minimum acceptable version (optional)
+	Required	 -	true/false - whether app requires this runtime
+
+**NETRuntime Keys:**
+
+	Framework	 -	net20, net35, net40, net45, net46, net47, net48, net50, net60, net70, net80
+	Architecture -	x86, x64, anycpu, or both
+	Mode		 -	detect, install, or bundle  
+	Action		 -	skip, warn, install, or bundle
+	Source		 -	Path to .NET installer (for bundle mode)
+	MinVersion	 -	Minimum acceptable version (optional)
+	Required	 -	true/false - whether app requires this runtime
+
 ## Example 1: Modern C++ Application (Visual Studio 2019/2022)
 
 ```ini
