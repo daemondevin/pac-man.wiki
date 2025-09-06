@@ -3,8 +3,8 @@
 As long as you're working with macros, you cannot use static labels. A static label can only be used once in a function or section. When inserting a macro, all the code between `!macro` and `!macroend` will be substituted for the `!insertmacro`. As such, you shouldn't use static labels in macros—you could only insert the macro once which makes the idea behind a macro rather pointless. Instead, you can use relative jumps (e.g. `Goto +2`) or make your labels dynamic by using the standard predefines with your labels. Note the following bit a code:
 
     ;=#
-    ; Using the standard predefines. The following will put the current
-    ; line number in the define ${UNIQUE}
+    ; Using the standard predefines. The following uses ${__COUNTER__}
+    ; which always increments on each macro expansion
     !macro MacroName
         !define UNIQUE ${__COUNTER__} ;= This will auto-increment every time the macro expands.
         LOOP_${UNIQUE}:
