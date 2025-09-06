@@ -6,15 +6,14 @@ As long as you're working with macros, you cannot use static labels. A static la
     ; Using the standard predefines. The following will put the current
     ; line number in the define ${UNIQUE}
     !macro MacroName
-        !define UNIQUE ${__LINE__} ;= This will hold the current line number.
+        !define UNIQUE ${__COUNTER__} ;= This will auto-increment every time the macro expands.
         LOOP_${UNIQUE}:
         MessageBox MB_YESNO "Loop this message?" IDYES LOOP_${UNIQUE} IDNO END_${UNIQUE}
         ;= Some random code here...
         END_${UNIQUE}:
-        !undef UNIQUE
     !macroend
 
-Don't forget to undefine `${UNIQUE}` at the end of your macro, otherwise you'll get an error of `!define: "UNIQUE" already defined!`. Remember, your macro may be used multiple times and if it is, then `${UNIQUE}` isn't so unique anymore. It should only be unique to that macro when called upon wherever it's called. So `${UNIQUE}` might have a line number of 16 but when called again later on in the script it might have a line number of 1154. That way you're sure it'll be unique every time its called.
+Remember, your macro may be used multiple times and if it is, then `${UNIQUE}` isn't so unique anymore. It should only be unique to that macro when called upon wherever it's called. So, by using `${__COUNTER__}` within your macro ensures no two invocations will ever produce the same label.
 
 Here's another workaround which just makes use of another parameter. By adding a parameter to your macro specially meant for loops you can ensure they'll work for that macro when called.
 
