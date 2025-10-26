@@ -76,3 +76,29 @@ Junctions and Symbolic links are really doing the same thing in the same way (re
 > **CompilerLinker**
 >
 > PortableApps Compiler comes with a small utility to help in the creation in making symbolic links. More information can be found [here](https://github.com/daemondevin/CompilerLinker).
+
+## Launcher.ini
+
+To make use of this feature in PortableApps Compiler, simply add the section `[SymLink#]` (where `#` represents a number in numerical order) to your `launcher.ini`.
+
+### Configuration
+
+| **Key** | **Description** |
+|----------|-------------|
+| `type` | The type of link to create. Either one of the following four: `soft`, `hard`, `symbolic`, or `junction` |
+| `source` | The name of the folder or file in the Data directory (i.e. Data\SymlinkFolder or Data\HardlinkFile.txt) |
+| `target` | The path that the link points to (supports all environment variables) |
+
+### Examples
+
+```ini
+[Symlink1]
+Type=hard
+Source=HardlinkFile.txt
+Target="%USERPROFILE%\Documents\HardlinkFile.txt"
+
+[Symlink2]
+Type=soft
+Source="Symlink'Folder"
+Target="%APPDATA%\Symlink'Folder"
+```
