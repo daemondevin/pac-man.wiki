@@ -74,4 +74,5 @@ Junctions and Symbolic links are really doing the same thing in the same way (re
 
 > [!NOTE]
 > **CompilerLinker**
+>
 > PortableApps Compiler comes with a small utility to help in the creation in making symbolic links. More information can be found [here](https://github.com/daemondevin/CompilerLinker).
