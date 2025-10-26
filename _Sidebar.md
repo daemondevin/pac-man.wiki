@@ -4,5 +4,5 @@ Launcher.ini Config Examples
 * [Firewall](https://github.com/daemondevin/pac-man/wiki/Firewall-Config-Examples)
 * [Fonts](https://github.com/daemondevin/pac-man/wiki/Fonts-Config-Examples)
 * [Runtime Dependencies](https://github.com/daemondevin/pac-man/wiki/Runtime-Dependencies-(VC-and-.NET)-Config-Examples)
-* [Symlinks, Junctions, Hardlinks](https://github.com/daemondevin/pac-man/wiki/Symlinks,-Junctions,-and-Hardlinks-Config-Examples)
+* [Symlinks, Junctions, Hardlinks](https://github.com/daemondevin/pac-man/wiki/Symbolic-Links#launcherini)
 * [Windows Services](https://github.com/daemondevin/pac-man/wiki/Windows-Services-Config-Examples)
