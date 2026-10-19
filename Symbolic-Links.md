@@ -1,10 +1,3 @@
-> [!CAUTION]
-> Before proceeding with this topic I would like to point out that John, the founder of PortableApps.com, [explains in detail](https://portableapps.com/comment/233867#comment-233867) why it would be bad practice to make use of any of these concepts in this topic. 
-> 
-> **TLDR:** Basically a portable application can potentionally render a host machine in a much worse state if it crashes while running a portable app which uses junctions or the like.
-
-# Symbolic links and junctions
-
 The Symlinks segment links places an app insists on using, such as `%APPDATA%\Vendor\App`, to folders or files in the portable `Data` folder. The app reads and writes where it always does, and the data ends up with the portable app.
 
 A link is only ever removed when it's provably the one the launcher made, and whatever was at that location before the launch is put back.
