@@ -1,4 +1,5 @@
-Launcher.ini Config Examples
+How to..
+* [Register DLLs](https://github.com/daemondevin/pac-man/wiki/Register-DLLs)
 * [Drivers](https://github.com/daemondevin/pac-man/wiki/Drivers-Config-Examples)
 * [File Associations](https://github.com/daemondevin/pac-man/wiki/File-Associations-Config-Examples)
 * [Firewall](https://github.com/daemondevin/pac-man/wiki/Firewall-Config-Examples)
