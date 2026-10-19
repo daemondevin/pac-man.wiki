@@ -3,102 +3,67 @@
 > 
 > **TLDR:** Basically a portable application can potentionally render a host machine in a much worse state if it crashes while running a portable app which uses junctions or the like.
 
-## Synopsis
+# Symbolic links and junctions
 
-Hard Links, Junction Points and Symbolic Links are all methods used by your operating system to "link" files, directories or volumes together. To a computer, you could say that symbolic links are just _advance shortcuts_ which make a file or folder appear to be the same as another file or folder located elsewhere on the host machine—even though it's just a link pointing at the original file or folder.
+The Symlinks segment links places an app insists on using, such as `%APPDATA%\Vendor\App`, to folders or files in the portable `Data` folder. The app reads and writes where it always does, and the data ends up with the portable app.
 
-> [!IMPORTANT]
-> **NTSF Reparse Points**
-> Windows supports five forms of links (with _symlinks_ implemented as [`ntfs-reparse-points`](https://msdn.microsoft.com/en-us/library/windows/desktop/aa365511%28v=vs.85%29.aspx)). More detailed information for each can be found further below.
-> 
-> - Hard links for files _(but not directories)_ that live on the same volume partition.
-> - Exported (global) links known as directory junctions (a type of `ntfs-reparse-point` _only for directories not files_)
-> - Imported (local) links known simply as “directory or file symbolic links” (a type of “ntfs-reparse-point”)
-> - LNK files known simply as “shortcuts” (contain paths and can be tracked)
-> - URL files known simply as “browser URL files” (portably work as URI forms with file://…))
+A link is only ever removed when it's provably the one the launcher made, and whatever was at that location before the launch is put back.
 
-## Reparse Points
+## Enabling it
 
-A reparse point for Windows is basically what Linux calls a symbolic link, or mount point. It is actually similar to a shortcut or link that people use all the time. For instance, any icon on your computer's desktop is just a file that redirects the machine and tells it where to find the application as it is located usually in the _Program Files_ folder. A reparse point is the same concept essentially except that it is implemented at the operating system level and not at the user level. For a visual example, open a command prompt and type `dir /a` and press enter. You should see something similar to the following:
-
-```
-Microsoft Windows [Version 10.0.18362.239]
-(c) 2019 Microsoft Corporation. All rights reserved.
-
-C:\Users\daemon>dir /a
-
- Directory of C:\Users\daemon
-
- <DIR>          .
- <DIR>          ..
- <DIR>          AppData
- <JUNCTION>     Application Data [C:\Users\daemon\AppData\Roaming]
- <DIR>          Contacts
- <DIR>          Desktop
- <DIR>          Documents
- <JUNCTION>     Local Settings [C:\Users\daemon\AppData\Local]
- <DIR>          Music
- <JUNCTION>     My Documents [C:\Users\daemon\Documents]
- <DIR>          Pictures
- <JUNCTION>     SendTo [C:\Users\daemon\AppData\Roaming\Microsoft\Windows\SendTo]
- <JUNCTION>     Start Menu [C:\Users\daemon\AppData\Roaming\Microsoft\Windows\Start Menu]
- <DIR>          Videos
-
-C:\Users\daemon>
+```ini
+[Activate]
+Symlinks=true
 ```
 
-Notice that there are a few that say _JUNCTION_ instead of _DIR_. Then take note that those entries also show you where they are pointing to. If a program writes data to a directory that's actually a reparse point, it instead gets sent to the real directory all unbeknownst to the program.
+Recompile the launcher after adding the key. Users can turn the segment off with `Symlinks=false` in their `<AppID>.ini` user configuration file.
 
-## Hard Links
-
-A hard link is like an empty shell of a file which points to another. This empty shell will mirror this other file on the same machine without duplicating any of the original file's data which means no additional hard drive space is used to store the hard link. There can be multiple hard links which represent the same one file. Hard links cannot link to a file that is on a different partition, volume or drive and they cannot be used to point to directories. It should also be noted that hard links only work on partitions formatted in NTFS.
-
-## Junctions
-
-Junctions, also referred to as _soft links_, are only able to reference a directory, unlike a hard link which represents a file. Junctions can be used to link directories located on a different partition and/or volume, but only on a locally hosted machine. Folders that are redirected through junctions are defined by an [absolute path](https://github.com/daemondevin/pac-man/wiki/Absolute-and-Relative-Paths#absolute-paths). All of the information required to locate the target is contained in the path string.
-
-To put it simply, a _Symlink_ is to a _Junction_ in Windows as a Symlink is to a Hardlink in Unix.
-
-Both my [Discord Portable](https://github.com/daemondevin/DiscordPortable) and [GitHub Desktop Portable](https://github.com/daemondevin/DiscordPortable) make use of Junctions to allow for better handling of its configuration/settings speeding up the launch process. Remember, using this method calls for administrative rights so if the end user doesn't have elevated privileges than you'll have to make the launcher fallback on copying/moving files/directories.
-
-## Symlinks
-
-Symbolic links can be used to link both files or folders. Both these files and folders can also be located on either the locally hosted machine or on a network share, also known as [UNC](https://github.com/daemondevin/pac-man/wiki/Absolute-and-Relative-Paths#unc-paths) (i.e. `"\\System\Folder\file.txt"` → `"D:\Folder\file.txt"` or `"\\System\Folder"` → `"D:\Folder"`).
-
-## Moreover
-
-Junctions Points are limited to folders on the local system only, while Symbolic Links can create links to folders or files accessible via a [UNC path](https://github.com/daemondevin/pac-man/wiki/Absolute-and-Relative-Paths#unc-paths) or on the local system with more versatility in how those locations are designated. Symbolic Links is basically a more versatile replacement for both Junction Points and Hard Links. Plus, Symbolic Links are compatible with Unix and Linux when creating a cross platform UNC pathed link.
-
-Junctions and Symbolic links are really doing the same thing in the same way (reparse points), aside from the aforementioned differences in how they're processed. Technically speaking, a Junction is a symbolic link and is documented on [Microsoft](https://docs.microsoft.com/en-us/sysinternals/downloads/junction) as such.
-
-
-> [!NOTE]
-> **CompilerLinker**
->
-> PortableApps Compiler comes with a small utility to help in the creation in making symbolic links. More information can be found [here](https://github.com/daemondevin/CompilerLinker).
-
-## Launcher.ini
-
-To make use of this feature in PortableApps Compiler, simply add the section `[SymLink#]` (where `#` represents a number in numerical order) to your `launcher.ini`.
-
-### Configuration
-
-| **Key** | **Description** |
-|----------|-------------|
-| `type` | The type of link to create. Either one of the following four: `soft`, `hard`, `symbolic`, or `junction` |
-| `source` | The name of the folder or file in the Data directory (i.e. Data\SymlinkFolder or Data\HardlinkFile.txt) |
-| `target` | The path that the link points to (supports all environment variables) |
-
-### Examples
+## Links
 
 ```ini
 [Symlink1]
-Type=hard
-Source=HardlinkFile.txt
-Target="%USERPROFILE%\Documents\HardlinkFile.txt"
+Type=junction
+Source=Settings
+Target=%APPDATA%\Vendor\App
 
 [Symlink2]
-Type=soft
-Source="Symlink'Folder"
-Target="%APPDATA%\Symlink'Folder"
+Type=hard
+Source=settings\license.dat
+Target=%LOCALAPPDATA%\Vendor\license.dat
 ```
+
+| Key | Description |
+| --- | --- |
+| `Type` | The kind of link (below). |
+| `Source` | File or folder inside the `Data` folder that the link points to. Missing folders are created; files must already exist. |
+| `Target` | Where the link is created. |
+
+### Link types
+
+| `Type` | Links | Admin rights | Notes |
+| --- | --- | --- | --- |
+| `junction` | Folders | No | The usual choice for folders. Works across volumes on the same PC. |
+| `soft` | Folders | No | A directory symbolic link. When Windows refuses an unprivileged symbolic link, a junction is made instead. |
+| `symbolic` | Files | Yes, or Developer Mode | A file symbolic link. |
+| `hard` | Files | No | A file hard link. Source and target must be on the same volume. |
+
+## What happens to what was there
+
+If something already exists at `Target` (a real folder from an installed copy of the app, for example), it's renamed to `<Target>.BackupBy<AppID>` before the link is made. The rename stays on the same volume, so nothing is copied, however large it is.
+
+When the app closes, the link is removed and the original is renamed back.
+
+## How it's undone
+
+| Change | Journal entry | On exit |
+| --- | --- | --- |
+| A link, plus the original it moved aside | `LINK` | The link is removed if it's provably the launcher's (a reparse point, or a hard link to `Source`), then the original is renamed back |
+| A parent folder created for the link | `DIR` | Removed only if still empty |
+
+Rollback never deletes through a link: removing a junction removes the junction, never the data in `Data`.
+
+## Notes
+
+- A hard link and its source are the same file. Changes made through either name show in both, which is the point.
+- If something else replaces the link while the app runs, the launcher can no longer prove it's its own, so it leaves the new item alone. The original stays at `<Target>.BackupBy<AppID>`, the entry stays in the journal, and the user is told a change couldn't be undone. Moving the new item away lets the next launch finish the job.
+- The segment runs only for the first launch of an app.
