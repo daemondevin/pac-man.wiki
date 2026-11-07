@@ -10,3 +10,10 @@ How to..
 * [Scheduled Tasks](https://github.com/daemondevin/pac-man/wiki/Scheduled-Tasks)
 * [Symlinks, Junctions, Hardlinks](https://github.com/daemondevin/pac-man/wiki/Symbolic-Links)
 * [Windows Services](https://github.com/daemondevin/pac-man/wiki/Services)
+
+Toolchains..
+* [Git](https://github.com/daemondevin/pac-man/wiki/Toolchain:-Git)
+* [Python](https://github.com/daemondevin/pac-man/wiki/Toolchain:-Python)
+* [NodeJS](https://github.com/daemondevin/pac-man/wiki/Toolchain:-Node.js)
+* [Rust](https://github.com/daemondevin/pac-man/wiki/Toolchain:-Rust)
+* [Go](https://github.com/daemondevin/pac-man/wiki/Toolchain:-Go)
