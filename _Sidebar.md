@@ -10,6 +10,7 @@ How to..
 * [Scheduled Tasks](https://github.com/daemondevin/pac-man/wiki/Scheduled-Tasks)
 * [Symlinks, Junctions, Hardlinks](https://github.com/daemondevin/pac-man/wiki/Symbolic-Links)
 * [Windows Services](https://github.com/daemondevin/pac-man/wiki/Services)
+* [Toolchains](https://github.com/daemondevin/pac-man/wiki/Toolchains)
 
 Toolchains..
 * [Git](https://github.com/daemondevin/pac-man/wiki/Toolchain:-Git)
