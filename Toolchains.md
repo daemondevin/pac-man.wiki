@@ -6,11 +6,11 @@ Each toolchain has its own page:
 
 | Toolchain | Page | Looks for |
 | --- | --- | --- |
-| Git | [Git.md](Git.md) | `cmd\git.exe` (PortableGit) |
-| Python | [Python.md](Python.md) | `python.exe` |
-| Node.js | [NodeJS.md](NodeJS.md) | `node.exe` |
-| Rust | [Rust.md](Rust.md) | `bin\rustc.exe`, or `cargo\bin\rustup.exe` |
-| Go | [Go.md](Go.md) | `bin\go.exe` |
+| Git | [Git.md](https://github.com/daemondevin/pac-man/wiki/Toolchain:-Git) | `cmd\git.exe` (PortableGit) |
+| Python | [Python.md](https://github.com/daemondevin/pac-man/wiki/Toolchain:-Python) | `python.exe` |
+| Node.js | [NodeJS.md](https://github.com/daemondevin/pac-man/wiki/Toolchain:-Node.js) | `node.exe` |
+| Rust | [Rust.md](https://github.com/daemondevin/pac-man/wiki/Toolchain:-Rust) | `bin\rustc.exe`, or `cargo\bin\rustup.exe` |
+| Go | [Go.md](https://github.com/daemondevin/pac-man/wiki/Toolchain:-Go) | `bin\go.exe` |
 
 ## Turning them on
 
